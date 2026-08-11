@@ -3,42 +3,78 @@ const socket = io();
 
 // Get the elements from our webpage
 const form = document.getElementById("chat-form");
+const usernameInput = document.getElementById("username-input");
 const input = document.getElementById("message-input");
 const messages = document.getElementById("messages");
+const themeButton = document.getElementById("theme-button");
 
-// When the user presses Send
+
+// ===============================
+// SEND CHAT MESSAGE
+// ===============================
+
 form.addEventListener("submit", (event) => {
 
     // Stop the page from refreshing
     event.preventDefault();
 
-    // Get the message
+    // Get username and message
+    const username = usernameInput.value.trim();
     const message = input.value.trim();
 
-    // Don't send empty messages
-    if (message === "") {
+    // Don't send if username or message is empty
+    if (username === "" || message === "") {
         return;
     }
 
-    // Send the message to the server
-    socket.emit("chat message", message);
+    // Send username and message to the server
+    socket.emit("chat message", {
+        username: username,
+        message: message
+    });
 
-    // Clear the input box
+    // Clear the message input
     input.value = "";
 });
 
-// When the server sends us a message
-socket.on("chat message", (message) => {
+
+// ===============================
+// RECEIVE CHAT MESSAGE
+// ===============================
+
+socket.on("chat message", (data) => {
 
     // Create a new list item
     const item = document.createElement("li");
 
-    // Put the message inside it
-    item.textContent = message;
+    // Show username and message
+    item.textContent = `${data.username}: ${data.message}`;
 
     // Add it to the message list
     messages.appendChild(item);
 
     // Automatically scroll to the newest message
     messages.scrollTop = messages.scrollHeight;
+});
+
+
+// ===============================
+// DARK / LIGHT MODE
+// ===============================
+
+themeButton.addEventListener("click", () => {
+
+    // Toggle dark mode
+    document.body.classList.toggle("dark-mode");
+
+    // Change button icon
+    if (document.body.classList.contains("dark-mode")) {
+
+        themeButton.textContent = "☀️";
+
+    } else {
+
+        themeButton.textContent = "🌙";
+
+    }
 });

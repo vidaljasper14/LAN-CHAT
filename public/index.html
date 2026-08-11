@@ -3,8 +3,6 @@
 
 <head>
     <meta charset="UTF-8">
-
-    <!-- Makes the app work nicely on phones -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>LAN Chat</title>
@@ -14,12 +12,35 @@
 
 <body>
 
+    <!-- Dark / Light Mode Button -->
+    <button id="theme-button" type="button" title="Change theme">
+        🌙
+    </button>
+
     <div class="chat-container">
 
         <h1>LAN Chat</h1>
 
+        <!-- Username Section -->
+        <div class="username-section">
+
+            <input
+                id="username-input"
+                type="text"
+                placeholder="Enter your username..."
+                autocomplete="off"
+            >
+
+            <button id="username-button" type="button">
+                Set Username
+            </button>
+
+        </div>
+
+        <!-- Messages -->
         <ul id="messages"></ul>
 
+        <!-- Message Form -->
         <form id="chat-form">
 
             <input
