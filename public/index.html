@@ -37,8 +37,81 @@
 
         </div>
 
+
+        <!-- ========================= -->
+        <!-- CHAT TYPE / TEAMS -->
+        <!-- ========================= -->
+
+        <div class="chat-options">
+
+            <button id="general-chat-button" type="button">
+                💬 General Chat
+            </button>
+
+            <button id="create-team-button" type="button">
+                ➕ Create Team
+            </button>
+
+        </div>
+
+
+        <!-- Team List -->
+        <div class="teams-section">
+
+            <h3>👥 My Teams</h3>
+
+            <div id="team-list">
+                <!-- Teams will appear here -->
+            </div>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- CREATE TEAM FORM -->
+        <!-- ========================= -->
+
+        <div id="create-team-panel" class="create-team-panel">
+
+            <h3>Create New Team</h3>
+
+            <input
+                id="team-name-input"
+                type="text"
+                placeholder="Enter team name..."
+                autocomplete="off"
+            >
+
+            <h4>Add Team Members</h4>
+
+            <div id="member-list">
+                <!-- Available users will appear here -->
+            </div>
+
+            <div class="team-actions">
+
+                <button id="create-team-confirm" type="button">
+                    Create Team
+                </button>
+
+                <button id="cancel-team-button" type="button">
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Current Chat Name -->
+        <div id="current-chat">
+            💬 General Chat
+        </div>
+
+
         <!-- Messages -->
         <ul id="messages"></ul>
+
 
         <!-- Message Form -->
         <form id="chat-form">
@@ -57,6 +130,7 @@
         </form>
 
     </div>
+
 
     <!-- Socket.IO -->
     <script src="/socket.io/socket.io.js"></script>
